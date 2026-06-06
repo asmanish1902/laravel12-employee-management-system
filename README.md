@@ -1,59 +1,438 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Employee Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A production-oriented Employee Management System built with Laravel 12, PostgreSQL, Repository Pattern, and Service Layer Architecture.
 
-## About Laravel
+This project demonstrates clean code practices, separation of concerns, authentication, authorization, exception handling, soft deletes, image uploads, dashboard analytics, and user-specific data management.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Authentication System
 
-## Learning Laravel
+* User Registration
+* User Login
+* User Logout
+* Session Management
+* Password Hashing
+* Laravel Breeze Authentication
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Employee Management
 
-## Laravel Sponsors
+* Create Employee
+* View Employee List
+* Update Employee Information
+* Delete Employee
+* Employee Search
+* Employee Image Upload
+* Employee Image Update
+* Default Image Handling
+* Employee Pagination
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+---
 
-### Premium Partners
+### Dashboard
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+* Total Employees Count
+* Total Salary Calculation
+* User-specific Statistics
+* Dashboard Summary Cards
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### User Data Isolation
 
-## Code of Conduct
+Each logged-in user can only:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+* View their own employees
+* Edit their own employees
+* Delete their own employees
+* Restore their own deleted employees
 
-## Security Vulnerabilities
+No user can access another user's records.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+### Authorization & Security
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Implemented using Laravel Policies.
+
+* Employee Policy
+* Update Authorization
+* Delete Authorization
+* Route Protection
+* Auth Middleware
+
+---
+
+### Soft Deletes
+
+Instead of permanently deleting records:
+
+* Employees are moved to Trash
+* Deleted records can be restored
+* Data recovery support
+
+---
+
+### File Upload Management
+
+Employee profile image support:
+
+* Image Upload
+* Image Update
+* Image Validation
+* Default Placeholder Image
+* Old Image Removal During Update
+* Laravel Storage Integration
+
+---
+
+### Validation
+
+Implemented using Form Requests.
+
+#### StoreEmployeeRequest
+
+* Name Validation
+* Email Validation
+* Phone Validation
+* Designation Validation
+* Salary Validation
+* Image Validation
+
+#### UpdateEmployeeRequest
+
+* Update Validation Rules
+* Error Message Handling
+
+---
+
+### Search Functionality
+
+Search employees by:
+
+* Name
+* Email
+* Designation
+
+Supports PostgreSQL case-insensitive searching.
+
+---
+
+### Exception Handling
+
+Production-style exception handling implemented.
+
+#### Custom Exceptions
+
+* EmployeeException
+
+#### Features
+
+* Service Layer Error Handling
+* Custom Business Exceptions
+* Error Logging
+* User-friendly Error Messages
+* Global Exception Rendering
+
+---
+
+### Logging
+
+Application events and failures are logged using Laravel Log System.
+
+Examples:
+
+* Employee Creation Failure
+* Employee Update Failure
+* Employee Delete Failure
+* Dashboard Statistics Failure
+
+---
+
+### Database Transactions
+
+Critical operations are wrapped inside database transactions.
+
+Used for:
+
+* Create Employee
+* Update Employee
+* Delete Employee
+
+Ensures database consistency.
+
+---
+
+## Architecture
+
+This project follows a layered architecture:
+
+```text
+Request
+   ↓
+Controller
+   ↓
+Service Layer
+   ↓
+Repository Interface
+   ↓
+Repository
+   ↓
+Eloquent Model
+   ↓
+Database
+```
+
+### Benefits
+
+* Clean Architecture
+* Loose Coupling
+* Testability
+* Maintainability
+* Scalability
+
+---
+
+## Project Structure
+
+```text
+app
+├── Exceptions
+│   └── EmployeeException.php
+│
+├── Http
+│   ├── Controllers
+│   │   ├── DashboardController.php
+│   │   └── EmployeeController.php
+│   │
+│   └── Requests
+│       ├── StoreEmployeeRequest.php
+│       └── UpdateEmployeeRequest.php
+│
+├── Models
+│   ├── User.php
+│   └── Employee.php
+│
+├── Policies
+│   └── EmployeePolicy.php
+│
+├── Repositories
+│   ├── Interfaces
+│   │   └── EmployeeRepositoryInterface.php
+│   │
+│   └── EmployeeRepository.php
+│
+├── Services
+│   └── EmployeeServices.php
+│
+└── Providers
+    └── RepositoryServiceProvider.php
+```
+
+---
+
+## Technologies Used
+
+### Backend
+
+* PHP 8.2+
+* Laravel 12
+
+### Database
+
+* PostgreSQL
+
+### Frontend
+
+* Blade Templates
+* Tailwind CSS
+* Vite
+
+### Authentication
+
+* Laravel Breeze
+
+### Version Control
+
+* Git
+* GitHub
+
+---
+
+## Database Design
+
+### Users Table
+
+```text
+id
+name
+email
+password
+created_at
+updated_at
+```
+
+### Employees Table
+
+```text
+id
+user_id
+name
+email
+phone
+designation
+salary
+image
+deleted_at
+created_at
+updated_at
+```
+
+---
+
+## Installation
+
+### Clone Repository
+
+```bash
+git clone https://github.com/your-username/employee-management-system.git
+```
+
+```bash
+cd employee-management-system
+```
+
+---
+
+### Install Dependencies
+
+```bash
+composer install
+```
+
+```bash
+npm install
+```
+
+---
+
+### Environment Setup
+
+```bash
+cp .env.example .env
+```
+
+Generate application key:
+
+```bash
+php artisan key:generate
+```
+
+---
+
+### Configure PostgreSQL
+
+Update `.env`
+
+```env
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=employee_management
+DB_USERNAME=postgres
+DB_PASSWORD=your_password
+```
+
+---
+
+### Run Migrations
+
+```bash
+php artisan migrate
+```
+
+---
+
+### Storage Link
+
+```bash
+php artisan storage:link
+```
+
+---
+
+### Build Frontend Assets
+
+```bash
+npm run build
+```
+
+or
+
+```bash
+npm run dev
+```
+
+---
+
+### Start Application
+
+```bash
+php artisan serve
+```
+
+Visit:
+
+```text
+http://127.0.0.1:8000
+```
+
+---
+
+## Learning Objectives
+
+This project was built to practice and demonstrate:
+
+* Laravel 12 Development
+* Repository Pattern
+* Service Layer Architecture
+* PostgreSQL Integration
+* Authentication & Authorization
+* Policy-based Access Control
+* Exception Handling
+* Soft Deletes
+* File Uploads
+* Validation
+* Dashboard Analytics
+* Production-grade Coding Practices
+
+---
+
+## Future Enhancements
+
+* Employee Export to Excel
+* Employee Import from Excel
+* Activity Logs
+* Role & Permission Management
+* REST API Module
+* API Authentication (Sanctum)
+* Unit Testing
+* Feature Testing
+* Docker Support
+* CI/CD Pipeline
+
+---
+
+## Author
+
+**Manish Kumar**
+
+Laravel | PHP | PostgreSQL | Redis | REST API | Repository Pattern | Clean Architecture
+
+---
+
+Built with Laravel 12 and PostgreSQL.
