@@ -299,7 +299,7 @@ updated_at
 ### Clone Repository
 
 ```bash
-git clone https://github.com/your-username/employee-management-system.git
+git clone https://github.com/asmanish1902/employee-management-system.git
 ```
 
 ```bash
